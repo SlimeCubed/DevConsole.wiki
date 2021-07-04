@@ -1,0 +1,108 @@
+## `alias [name] [command1?] [command2?] ...`
+Creates a new command that calls one or more other commands. If no commands are specified, then the alias is deleted.\
+`name` - The name of the new command.\
+`command*` - A command to run, including command name and arguments.
+<br/><br/>
+
+## `bind [keycode] [command1?] [command2?] ...`
+Triggers one or more commands when a key event occurs.\
+`keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum. A prefix may be added to specify when this key should trigger during the key press.
+* `+` - The frame the key is first pressed down.
+* `_` - Each frame the key is held down.
+* `-` - The frame the key is first released.
+* `^` - Each frame the key is left up.
+
+`command*` - A command to run, including command name and arguments.
+<br/><br/>
+
+## `clear`
+Clears the console.
+<br/><br/>
+
+## `creature [type]`
+Spawns a creature at the first player's position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
+`type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.
+<br/><br/>
+
+## `echo [line1?] [line2?] ...`
+Writes the given lines to the Dev Console with the default text color.\
+`line*` - A line of text to be written to the console.
+<br/><br/>
+
+## `game_speed [speed_multiplier?]`
+Sets the game to run at the specified speed or outputs the current speed to console if no multiplier is provided.\
+`speed_multiplier` - A multiplier for the game speed. A value of 0 pauses the game and 1 sets it to the normal speed.
+<br/><br/>
+
+## `help [page: 1]`
+Outputs a short summary of each registered command to the console. This is split into pages so that no commands are hidden.\
+`page` - The page number to seek to.
+<br/><br/>
+
+## `invuln [death_only: false]`
+Stops all slugcats from dying. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
+`death_only` - By default, invulnerability also stops stun, drowning effects, and knockback from damage. Setting this to true only prevents death, leaving all other negative effects.
+<br/><br/>
+
+## `karma [value?]`
+Gets or sets the player's current karma level. This starts at 0 and ends at the karma cap. Other values are allowed but will likely cause errors. Only available while in-game.\
+`value` - The value to set the karma to or nothing to print the current karma.
+<br/><br/>
+
+## `karma_cap [value?]`
+Gets or sets the player's maximum karma level. This normally starts at 4 and ends at 9. Other values are allowed but will likely cause errors. Only available while in-game.\
+`value` - The value to set the karma cap to or nothing to print the current karma cap.
+<br/><br/>
+
+## `noclip`
+Toggles the player's ability to swim through air and phase through terrain.
+<br/><br/>
+
+## `object [type] [tag1?] [tag2?] ...`
+Creates a new object at the first player's position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
+`type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.
+<br/><br/>
+
+## `pearl [pearl_type?]`
+Creates the specified pearl at the first player's position or lists all available pearls. Only available while in-game.\
+`pearl_type` - The name of the pearl to spawn in the `DataPearl.AbstractDataPearl.DataPearlType` enum or nothing to list the available pearl types.
+<br/><br/>
+
+## `rain_timer [subcommand?] [arg?]`
+Gets or manipulates the rain timer based on the given subcommand. Only available while in-game.\
+`subcommand` - The name of the subcommand to execute.
+* `get` - Retrieves the current rain timer and time until rain.
+* `set` - Sets the current rain timer to the value of `arg`.
+* `reset` - Sets the current rain timer to 0.
+* `pause` - Pauses or unpauses progression of the rain timer.
+
+`arg` - An argument to pass to the subcommand.
+<br/><br/>
+
+## `remove_crits [respawn: true]`
+Destroys all creatures in the currently loaded region. Only available while in-game.\
+`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to true causes them to be removed permanently.
+<br/><br/>
+
+## `show_debug`
+Toggles the display of Unity debug logs and errors to the Dev Console. Errors are dark red, assertions are orange, warnings are yellow, logs are white, and exceptions are red.
+<br/><br/>
+
+## `silence [command1] [command2?] [command3?] ...`
+Executes one or more commands and suppresses Dev Console output for their duration. This is particularly useful for binds or aliases that would otherwise produce too much clutter in the console.\
+`command*` - A command to execute silently.
+<br/><br/>
+
+## `throw [message?]`
+Throws an exception. This is useless unless you're testing exception handling in the Dev Console.\
+`message` - A message to pass to the exception's constructor.
+<br/><br/>
+
+## `unbind [keycode] [command1?] [command2?] ...`
+Removes one or more previously bound commands. If no commands are specified then all commands bound to the given key will be removed.\
+`keycode` - See `bind`'s `keycode` parameter.
+`command*` - The command to unbind from the key or none to unbind everything.
+<br/><br/>
+
+## `unbind_all`
+Removes all keybinds.
