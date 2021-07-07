@@ -29,6 +29,10 @@ Writes the given lines to the Dev Console with the default text color.\
 `line*` - A line of text to be written to the console.
 <br/><br/>
 
+## `game_over`
+Make the game over message appear, allowing the game to be restarted. This is particularly useful when an invulnerable player is destroyed.
+<br/><br/>
+
 ## `game_speed [speed_multiplier?]`
 Sets the game to run at the specified speed or outputs the current speed to console if no multiplier is provided.\
 `speed_multiplier` - A multiplier for the game speed. A value of 0 pauses the game and 1 sets it to the normal speed.
@@ -60,7 +64,7 @@ Toggles the player's ability to swim through air and phase through terrain.
 
 ## `object [type] [tag1?] [tag2?] ...`
 Creates a new object at the first player's position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
-`type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.
+`type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.\
 `tag*` - An option for the spawned item.
 * `explosive` - The spawned spear will be explosive.
 * `swollen` - The spawned water nut will be swollen.
@@ -103,7 +107,7 @@ Throws an exception. This is useless unless you're testing exception handling in
 
 ## `unbind [keycode] [command1?] [command2?] ...`
 Removes one or more previously bound commands. If no commands are specified then all commands bound to the given key will be removed.\
-`keycode` - See `bind`'s `keycode` parameter.
+`keycode` - See `bind`'s `keycode` parameter.\
 `command*` - The command to unbind from the key or none to unbind everything.
 <br/><br/>
 
@@ -112,7 +116,7 @@ Removes all keybinds.
 <br/><br/>
 
 ## `unlock [subcommand?] [ID?]`
-Locks or unlocks a multiplayer token, which can correspond to either a set of levels or a sandbox creature.
+Locks or unlocks a multiplayer token, which can correspond to either a set of levels or a sandbox creature.\
 `subcommand` - The name of the subcommand to execute.
 * `list` - Write a list of all unlock IDs to the console.
 * `give` - Unlock the token with the given ID.
