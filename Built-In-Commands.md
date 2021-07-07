@@ -61,6 +61,9 @@ Toggles the player's ability to swim through air and phase through terrain.
 ## `object [type] [tag1?] [tag2?] ...`
 Creates a new object at the first player's position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
 `type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.
+`tag*` - An option for the spawned item.
+* `explosive` - The spawned spear will be explosive.
+* `swollen` - The spawned water nut will be swollen.
 <br/><br/>
 
 ## `pearl [pearl_type?]`
@@ -106,3 +109,13 @@ Removes one or more previously bound commands. If no commands are specified then
 
 ## `unbind_all`
 Removes all keybinds.
+<br/><br/>
+
+## `unlock [subcommand?] [ID?]`
+Locks or unlocks a multiplayer token, which can correspond to either a set of levels or a sandbox creature.
+`subcommand` - The name of the subcommand to execute.
+* `list` - Write a list of all unlock IDs to the console.
+* `give` - Unlock the token with the given ID.
+* `take` - Lock the token with the given ID.
+
+`ID` - The ID of the token to unlock. This may be from `MultiplayerUnlocks.SandboxUnlockID` or `MultiplayerUnlocks.LevelUnlockID`.
