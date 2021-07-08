@@ -88,7 +88,7 @@ Gets or manipulates the rain timer based on the given subcommand. Only available
 
 ## `remove_crits [respawn: true]`
 Destroys all creatures in the currently loaded region. Only available while in-game.\
-`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to true causes them to be removed permanently.
+`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to false causes them to be removed permanently.
 <br/><br/>
 
 ## `show_debug`
