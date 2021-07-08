@@ -9,7 +9,9 @@ Some keys have special functions:
 * Backspace - Delete the last character entered
 * Ctrl+Backspace - Delete the last word entered
 * Tab - Autocomplete the current argument
-* Up Arrow/Down Arrow - Cycle autocompletion options
+* Up Arrow/Down Arrow - Cycle through autocompletion options
+* Ctrl+Up Arrow/Down Arrow - Cycle through previously input commands
+* Ctrl+V - Paste clipboard text into the console
 
 ## Running commands on startup
 Some commands, such as `alias` or `bind`, may be convenient to run immediately upon startup. To do this, create a file called `devConsoleStartup.txt` in the `Rain World` folder. This file will be read shortly after the game starts and is executed line-by-line. Blank lines or lines starting with `//` will be ignored, so they may be used for formatting.
