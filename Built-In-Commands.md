@@ -29,6 +29,11 @@ Writes the given lines to the Dev Console with the default text color.\
 `line*` - A line of text to be written to the console.
 <br/><br/>
 
+## `font [font_name?]`
+Changes the font of the console or lists all available fonts.\
+`font_name` - The name of the font to switch to, or nothing to list all fonts.
+<br/><br/>
+
 ## `game_over`
 Make the game over message appear, allowing the game to be restarted. This is particularly useful when an invulnerable player is destroyed.
 <br/><br/>
