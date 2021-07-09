@@ -13,5 +13,7 @@ Some keys have special functions:
 * Ctrl+Up Arrow/Down Arrow - Cycle through previously input commands
 * Ctrl+V - Paste clipboard text into the console
 
+Rain World's built-in font only includes what it has to, so there are many symbols that it's missing, such as equals signs (`=`). Typing these characters will work, they will just be invisible in the console. Running `font devconsolas` will switch the console to a different font that includes many more symbols. You can set this as the default font in Dev Console's Config Machine interface.
+
 ## Running commands on startup
 Some commands, such as `alias` or `bind`, may be convenient to run immediately upon startup. To do this, create a file called `devConsoleStartup.txt` in the `Rain World` folder. This file will be read shortly after the game starts and is executed line-by-line. Blank lines or lines starting with `//` will be ignored, so they may be used for formatting.
