@@ -35,6 +35,7 @@ new CommandBuilder("kill")     // Defines a command called "kill"
     })
     .Register();
 ```
+If your command needs a position to function, using `GameConsole.SpawnRoom` and `GameConsole.SpawnPos` will allow the user to control where this is more effectively. By default these point to the first player's head, but may also point to the mouse position or camera position if the user runs `target_pos`.
 
 ## Making DevConsole.dll an optional dependency
 Inheriting from `ICommandHandler` or using `CommandBuilder` in your mod's entry point will make it fail to load if DevConsole.dll is missing. To get around this, simply move all code that interacts with the Dev Console into its own method that is only called from within `try` blocks.
