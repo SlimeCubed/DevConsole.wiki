@@ -1,3 +1,5 @@
+This document describes the master branch, so commands may have been changed, added, or removed since the most recent release.
+
 ## `alias [name] [command1?] [command2?] ...`
 Creates a new command that calls one or more other commands. If no commands are specified, then the alias is deleted.\
 `name` - The name of the new command.\
@@ -103,6 +105,24 @@ Toggles the display of Unity debug logs and errors to the Dev Console. Errors ar
 ## `silence [command1] [command2?] [command3?] ...`
 Executes one or more commands and suppresses Dev Console output for their duration. This is particularly useful for binds or aliases that would otherwise produce too much clutter in the console.\
 `command*` - A command to execute silently.
+<br/><br/>
+
+## `target_pos [target?] [arg?]`
+Changes where in-game commands such as `object` and `creature` carry out their effects.\
+`target` - Where to target. Omitting this lists possible targets.
+* `camera` - Commands target the center of the camera. `arg` selects which camera to target.
+* `mouse` - Commands target the mouse pointer. `arg` selects which camera to target.
+* `player` - Commands target the player's head. `arg` selects which player to target.
+
+`arg` - A number used to discriminate between ambiguous targets, such as when there are multiple players. 0 is the first player, 1 is the second, and so on.
+<br/><br/>
+
+## `the_glow`
+Toggles the neuron glow for all players in a story game session. Only available while in-game.
+<br/><br/>
+
+## `the_mark`
+Toggles the mark of communication for all players in a story game session. Only available while in-game.
 <br/><br/>
 
 ## `throw [message?]`
