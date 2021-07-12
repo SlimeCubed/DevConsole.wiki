@@ -23,7 +23,8 @@ Clears the console.
 
 ## `creature [type]`
 Spawns a creature at the first player's position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
-`type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.
+`type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.\
+`ID` - The ID of the creature to spawn. This may be an integer (e.g. `4645850`) or a full EntityID (e.g. `ID.-1.1827`).
 <br/><br/>
 
 ## `echo [line1?] [line2?] ...`
