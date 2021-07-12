@@ -36,6 +36,12 @@ Changes the font of the console or lists all available fonts.\
 `font_name` - The name of the font to switch to, or nothing to list all fonts.
 <br/><br/>
 
+## `food [add_amount] [player?]`
+Changes the amount of food in one or all players' stomachs. Only available while in-game.\
+`add_amount` - The amount of food to add or subtract. Negative values may trigger graphical bugs when done at the same time as eating.\
+`player` - The player index to target, starting at 0. Omitting this targets all players.
+<br/><br/>
+
 ## `game_over`
 Make the game over message appear, allowing the game to be restarted. This is particularly useful when an invulnerable player is destroyed.
 <br/><br/>
