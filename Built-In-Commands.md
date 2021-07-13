@@ -22,7 +22,7 @@ Clears the console.
 <br/><br/>
 
 ## `creature [type]`
-Spawns a creature at the first player's position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
+Spawns a creature at the targeted position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
 `type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.\
 `ID` - The ID of the creature to spawn. This may be an integer (e.g. `4645850`) or a full EntityID (e.g. `ID.-1.1827`).
 <br/><br/>
@@ -72,12 +72,24 @@ Gets or sets the player's maximum karma level. This normally starts at 4 and end
 `value` - The value to set the karma cap to or nothing to print the current karma cap.
 <br/><br/>
 
+## `kill [selector?]`
+Kills the selected creatures. Only available while in-game.\
+`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+<br/><br/>
+
+## `move [vel_x] [vel_y] [selector?]`
+Adds a velocity to the selected objects. Only available while in-game.\
+`vel_x` - The horizontal velocity to impart in pixels per update.\
+`vel_y` - The vertical velocity to impart in pixels per update.\
+`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+<br/><br/>
+
 ## `noclip`
 Toggles the player's ability to swim through air and phase through terrain.
 <br/><br/>
 
 ## `object [type] [tag1?] [tag2?] ...`
-Creates a new object at the first player's position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
+Creates a new object at the targeted position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
 `type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.\
 `tag*` - An option for the spawned item.
 * `explosive` - The spawned spear will be explosive.
@@ -85,8 +97,20 @@ Creates a new object at the first player's position. Some objects may fail to sp
 <br/><br/>
 
 ## `pearl [pearl_type?]`
-Creates the specified pearl at the first player's position or lists all available pearls. Only available while in-game.\
+Creates the specified pearl at the targeted position or lists all available pearls. Only available while in-game.\
 `pearl_type` - The name of the pearl to spawn in the `DataPearl.AbstractDataPearl.DataPearlType` enum or nothing to list the available pearl types.
+<br/><br/>
+
+## `pull [strength] [selector?]`
+Stuns and accelerates the selected objects towards the targeted position. Only available while in-game.\
+`strength` - The magnitude of acceleration in pixels per update.\
+`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+<br/><br/>
+
+## `push [strength] [selector?]`
+Stuns and accelerates the selected objects away from the targeted position. Only available while in-game.\
+`strength` - The magnitude of acceleration in pixels per update.\
+`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `rain_timer [subcommand?] [arg?]`
@@ -135,6 +159,11 @@ Toggles the mark of communication for all players in a story game session. Only 
 ## `throw [message?]`
 Throws an exception. This is useless unless you're testing exception handling in the Dev Console.\
 `message` - A message to pass to the exception's constructor.
+<br/><br/>
+
+## `tp [selector?]`
+Teleports the selected objects to the targeted position. Only available while in-game.\
+`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `unbind [keycode] [command1?] [command2?] ...`
