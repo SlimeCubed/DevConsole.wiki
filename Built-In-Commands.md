@@ -129,8 +129,9 @@ Destroys all creatures in the currently loaded region. Only available while in-g
 `respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to false causes them to be removed permanently.
 <br/><br/>
 
-## `show_debug`
-Toggles the display of Unity debug logs and errors to the Dev Console. Errors are dark red, assertions are orange, warnings are yellow, logs are white, and exceptions are red.
+## `show_debug [pause_on_error: false]`
+Toggles the display of Unity debug logs and errors to the Dev Console. Errors are dark red, assertions are orange, warnings are yellow, logs are white, and exceptions are red.\
+`pause_on_error` - If set to true, then the console will be opened and the game paused when an error occurs. Log messages of [`LogType`](https://docs.unity3d.com/460/Documentation/ScriptReference/LogType.html) Error, Assert, or Exception are classified as errors.
 <br/><br/>
 
 ## `silence [command1] [command2?] [command3?] ...`
