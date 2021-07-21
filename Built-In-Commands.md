@@ -27,6 +27,12 @@ Spawns a creature at the targeted position. Some creatures may fail to spawn or 
 `ID` - The ID of the creature to spawn. This may be an integer (e.g. `4645850`) or a full EntityID (e.g. `ID.-1.1827`).
 <br/><br/>
 
+## `destroy [selector?] [respawn: true]`
+Destroys all selected objects. Only available while in-game.\
+`selector` - Selects which objects to destroy. See [[Using Selectors|Using Selectors]] for more information.\
+`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to false causes them to be removed permanently.
+<br/><br/>
+
 ## `echo [line1?] [line2?] ...`
 Writes the given lines to the Dev Console with the default text color.\
 `line*` - A line of text to be written to the console.
@@ -74,14 +80,14 @@ Gets or sets the player's maximum karma level. This normally starts at 4 and end
 
 ## `kill [selector?]`
 Kills the selected creatures. Only available while in-game.\
-`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+`selector` - Selects which objects to kill. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `move [vel_x] [vel_y] [selector?]`
 Adds a velocity to the selected objects. Only available while in-game.\
 `vel_x` - The horizontal velocity to impart in pixels per update.\
 `vel_y` - The vertical velocity to impart in pixels per update.\
-`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+`selector` - Selects which objects to accelerate. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `noclip`
@@ -104,13 +110,13 @@ Creates the specified pearl at the targeted position or lists all available pear
 ## `pull [strength] [selector?]`
 Stuns and accelerates the selected objects towards the targeted position. Only available while in-game.\
 `strength` - The magnitude of acceleration in pixels per update.\
-`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+`selector` - Selects which objects to accelerate. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `push [strength] [selector?]`
 Stuns and accelerates the selected objects away from the targeted position. Only available while in-game.\
 `strength` - The magnitude of acceleration in pixels per update.\
-`selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
+`selector` - Selects which objects to accelerate. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
 ## `rain_timer [subcommand?] [arg?]`
