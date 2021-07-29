@@ -11,6 +11,7 @@ Selectors are formatted as follows:
 Possible values are:
 * `all` - Select all objects in this region.
 * `me` - Select the first player.
+* `not_me` - Select everything except for the first player.
 * `none` - Select nothing.
 * `players` - Select all players.
 * `room` - Select all objects in the room.
