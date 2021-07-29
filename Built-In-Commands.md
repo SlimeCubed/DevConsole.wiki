@@ -63,9 +63,12 @@ Outputs a short summary of each registered command to the console. This is split
 `page` - The page number to seek to.
 <br/><br/>
 
-## `invuln [death_only: false]`
-Stops all slugcats from dying. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
-`death_only` - By default, invulnerability also stops stun, drowning effects, and knockback from damage. Setting this to true only prevents death, leaving all other negative effects.
+## `invuln [to]`
+Prevents all slugcats from death or harm. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
+`to` - The type of harm players should be immune to.
+* `death` - Death is prevented.
+* `everything` - Most forms of harm, including death, stun, drowning, and damage knockback, are prevented. By default, invulnerability also stops stun, drowning effects, and knockback from damage.
+* `nothing` - Invulnerability is disabled.
 <br/><br/>
 
 ## `karma [value?]`
