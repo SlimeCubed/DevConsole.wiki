@@ -6,13 +6,19 @@ Creates a new command that calls one or more other commands. If no commands are 
 `command*` - A command to run, including command name and arguments.
 <br/><br/>
 
-## `bind [keycode] [command1?] [command2?] ...`
+## `bind [keycode] [event: down] [timing: update] [commmand1?] [command2?] ...`
 Triggers one or more commands when a key event occurs.\
-`keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum. A prefix may be added to specify when this key should trigger during the key press.
-* `+` - The frame the key is first pressed down.
-* `_` - Each frame the key is held down.
-* `-` - The frame the key is first released.
-* `^` - Each frame the key is left up.
+`keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum.\
+`event` - The point in the key press that the commands should execute.
+* `hold_down` - Trigger each frame or update when the key is held down.
+* `hold_up` - Trigger each frame or update when the key is not held down.
+* `down` - Trigger the frame or update when the key is first pressed down.
+* `up` - Trigger the frame or update when the key is first released.
+
+`timing` - When in the game loop the commands should execute.
+* `frame` - Commands will execute between game frames. This works well with `up` and `down` events.
+* `update` - Commands will execute every fixed-timestep update. This works well with all events, and should always be used with `hold_down` and `hold_up` events when physics is involved.
+<br/><br/>
 
 `command*` - A command to run, including command name and arguments.
 <br/><br/>
