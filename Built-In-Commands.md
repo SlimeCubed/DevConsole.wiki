@@ -69,6 +69,12 @@ Outputs a short summary of each registered command to the console. This is split
 `page` - The page number to seek to.
 <br/><br/>
 
+## `invoke [method] [arg1?] [arg2?] ...`
+Execute a static method from any loaded assembly.\
+`method` - A full path to a method made up of a namespace, type name, and method name, separated by periods. For example, `DevConsole.GameConsole.WriteLine` will write the following argument to the console.\
+`arg*` - An argument to pass to the method. This will be converted from a string to the corresponding parameter type to the best of the mod's ability. If all overloads fail to convert the arguments then nothing will be executed.
+<br/><br/>
+
 ## `invuln [to]`
 Prevents all slugcats from death or harm. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
 `to` - The type of harm players should be immune to.
