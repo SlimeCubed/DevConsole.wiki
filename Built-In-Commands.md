@@ -85,7 +85,7 @@ Execute a static method from any loaded assembly.\
 Prevents all slugcats from death or harm. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
 `to` - The type of harm players should be immune to.
 * `death` - Death is prevented.
-* `everything` - Most forms of harm, including death, stun, drowning, and damage knockback, are prevented. By default, invulnerability also stops stun, drowning effects, and knockback from damage.
+* `everything` - Most forms of harm, including death, stun, drowning, and damage knockback, are prevented.
 * `nothing` - Invulnerability is disabled.
 <br/><br/>
 
