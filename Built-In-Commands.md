@@ -6,6 +6,12 @@ Creates a new command that calls one other commands. If no command is specified,
 `command` - A command to run, including command name and arguments. The `group` command may be used to execute multiple at once.
 <br/><br/>
 
+## `at [pos] [command]+`
+Executes a command such as `creature` and `object` at the specified position. This is ignored for most commands.\
+`pos` - The position to target. See [[Command Positions|Command Positions]] for more information.\
+`command` - A command to run, including command name and arguments. The `group` command may be used to execute multiple at once.
+<br/><br/>
+
 ## `bind [keycode] [event?] [timing?] [command?]+`
 Triggers one or more commands when a key event occurs.\
 `keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum.\
@@ -165,7 +171,7 @@ Toggles the display of Unity debug logs and errors to the Dev Console. Errors ar
 
 ## `silence [command]+`
 Executes one or more commands and suppresses Dev Console output for their duration. This is particularly useful for binds or aliases that would otherwise produce too much clutter in the console.\
-`command` - A command to execute silently.
+`command` - A command to execute silently. The `group` command may be used to execute multiple at once.
 <br/><br/>
 
 ## `the_glow`
