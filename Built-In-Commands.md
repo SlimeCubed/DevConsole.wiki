@@ -1,12 +1,12 @@
 This document describes the master branch, so commands may have been changed, added, or removed since the most recent release.
 
-## `alias [name] [command1?] [command2?] ...`
-Creates a new command that calls one or more other commands. If no commands are specified, then the alias is deleted.\
+## `alias [name] [command?]+`
+Creates a new command that calls one other commands. If no command is specified, then the alias is deleted.\
 `name` - The name of the new command.\
-`command*` - A command to run, including command name and arguments.
+`command` - A command to run, including command name and arguments. The `group` command may be used to execute multiple at once.
 <br/><br/>
 
-## `bind [keycode] [event: down] [timing: update] [commmand1?] [command2?] ...`
+## `bind [keycode] [event?] [timing?] [command?]+`
 Triggers one or more commands when a key event occurs.\
 `keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum.\
 `event` - The point in the key press that the commands should execute.
@@ -18,25 +18,31 @@ Triggers one or more commands when a key event occurs.\
 `timing` - When in the game loop the commands should execute.
 * `frame` - Commands will execute between game frames. This works well with `up` and `down` events.
 * `update` - Commands will execute every fixed-timestep update. This works well with all events, and should always be used with `hold_down` and `hold_up` events when physics is involved.
-<br/><br/>
 
-`command*` - A command to run, including command name and arguments.
+`command` - A command to run, including command name and arguments. The `group` command may be used to execute multiple at once.
 <br/><br/>
 
 ## `clear`
 Clears the console.
 <br/><br/>
 
-## `creature [type]`
+## `creature [type] [ID?]`
 Spawns a creature at the targeted position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
 `type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.\
 `ID` - The ID of the creature to spawn. This may be an integer (e.g. `4645850`) or a full EntityID (e.g. `ID.-1.1827`).
 <br/><br/>
 
-## `destroy [selector?] [respawn: true]`
+## `default_pos [pos]`
+Changes where in-game commands such as `object` and `creature` carry out their effects by default.\
+`pos` - The position to target. See [[Command Positions|Command Positions]] for more information.
+<br/><br/>
+
+## `destroy [selector?] [respawn: no_respawn]`
 Destroys all selected objects. Only available while in-game.\
 `selector` - Selects which objects to destroy. See [[Using Selectors|Using Selectors]] for more information.\
-`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to false causes them to be removed permanently.
+`respawn` - Whether or not creatures destroyed this way should respawn next cycle.
+* `respawn` - Creatures should respawn.
+* `no_respawn` - Creatures should not respawn.
 <br/><br/>
 
 ## `echo [line1?] [line2?] ...`
@@ -145,9 +151,11 @@ Gets or manipulates the rain timer based on the given subcommand. Only available
 `arg` - An argument to pass to the subcommand.
 <br/><br/>
 
-## `remove_crits [respawn: true]`
+## `remove_crits [respawn: no_respawn]`
 Destroys all creatures in the currently loaded region. Only available while in-game.\
-`respawn` - By default, creatures destroyed in this way will be killed first, allowing them to respawn next cycle. Setting this to false causes them to be removed permanently.
+`respawn` - Whether or not creatures destroyed this way should respawn next cycle.
+* `respawn` - Creatures should respawn.
+* `no_respawn` - Creatures should not respawn.
 <br/><br/>
 
 ## `show_debug [pause_on_error: false]`
@@ -155,19 +163,9 @@ Toggles the display of Unity debug logs and errors to the Dev Console. Errors ar
 `pause_on_error` - If set to true, then the console will be opened and the game paused when an error occurs. Log messages of [`LogType`](https://docs.unity3d.com/460/Documentation/ScriptReference/LogType.html) Error, Assert, or Exception are classified as errors.
 <br/><br/>
 
-## `silence [command1] [command2?] [command3?] ...`
+## `silence [command]+`
 Executes one or more commands and suppresses Dev Console output for their duration. This is particularly useful for binds or aliases that would otherwise produce too much clutter in the console.\
-`command*` - A command to execute silently.
-<br/><br/>
-
-## `target_pos [target?] [arg?]`
-Changes where in-game commands such as `object` and `creature` carry out their effects.\
-`target` - Where to target. Omitting this lists possible targets.
-* `camera` - Commands target the center of the camera. `arg` selects which camera to target.
-* `mouse` - Commands target the mouse pointer. `arg` selects which camera to target.
-* `player` - Commands target the player's head. `arg` selects which player to target.
-
-`arg` - A number used to discriminate between ambiguous targets, such as when there are multiple players. 0 is the first player, 1 is the second, and so on.
+`command` - A command to execute silently.
 <br/><br/>
 
 ## `the_glow`
@@ -188,10 +186,12 @@ Teleports the selected objects to the targeted position. Only available while in
 `selector` - Selects which objects to teleport. See [[Using Selectors|Using Selectors]] for more information.
 <br/><br/>
 
-## `unbind [keycode] [command1?] [command2?] ...`
+## `unbind [keycode] [event?] [timing?] [commmand?]+`
 Removes one or more previously bound commands. If no commands are specified then all commands bound to the given key will be removed.\
 `keycode` - See `bind`'s `keycode` parameter.\
-`command*` - The command to unbind from the key or none to unbind everything.
+`event` - See `bind`'s `event` parameter. Omitting this will cause binds to be removed regardless of event type.\
+`timing` - See `bind`'s `timing` parameter. Omitting this will cause binds to be removed regardless of timing.\
+`command` - The command to unbind from the key. Omitting this will cause binds to be removed regardless of command.\
 <br/><br/>
 
 ## `unbind_all`
