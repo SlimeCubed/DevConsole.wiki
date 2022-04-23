@@ -12,6 +12,14 @@ Executes a command such as `creature` and `object` at the specified position. Th
 `command` - A command to run, including command name and arguments. The `group` command may be used to execute multiple at once.
 <br/><br/>
 
+## `bepcfg [plugin_GUID] [section] [key] [new_value?]`
+Gets or sets a config value for a BepInPlugin.\
+`plugin_GUID` - The GUID of the plugin to target.\
+`section` - The section of the plugin's config file to target.\
+`key` - The name of the config value to get or set.\
+`new_value` - The new value to set in the config file, or nothing to display the value.
+<br/><br/>
+
 ## `bind [keycode] [event?] [timing?] [command?]+`
 Triggers one or more commands when a key event occurs.\
 `keycode` - The name of the key to bind to. This may be a [key name](https://docs.unity3d.com/460/Documentation/Manual/ConventionalGameInput.html) or a value from the [KeyCode](https://docs.unity3d.com/460/Documentation/ScriptReference/KeyCode.html) enum.\
@@ -56,6 +64,13 @@ Writes the given lines to the Dev Console with the default text color.\
 `line*` - A line of text to be written to the console.
 <br/><br/>
 
+## `exit [mode: request]`
+Switches to the main menu.\
+`mode` - Whether to use the normal fade transition or cut straight to the main menu.
+* `request` - Fade to the main menu.
+* `force` - Cut to the main menu immediately. This may be less stable than using `request`.
+<br/><br/>
+
 ## `font [font_name?]`
 Changes the font of the console or lists all available fonts.\
 `font_name` - The name of the font to switch to, or nothing to list all fonts.
@@ -74,6 +89,11 @@ Make the game over message appear, allowing the game to be restarted. This is pa
 ## `game_speed [speed_multiplier?]`
 Sets the game to run at the specified speed or outputs the current speed to console if no multiplier is provided.\
 `speed_multiplier` - A multiplier for the game speed. A value of 0 pauses the game and 1 sets it to the normal speed.
+<br/><br/>
+
+## `group [command1] [command2?] ...`
+Executes multiple commands at once.\
+`command*` - A command to execute.
 <br/><br/>
 
 ## `help [page: 1]`
@@ -197,7 +217,7 @@ Removes one or more previously bound commands. If no commands are specified then
 `keycode` - See `bind`'s `keycode` parameter.\
 `event` - See `bind`'s `event` parameter. Omitting this will cause binds to be removed regardless of event type.\
 `timing` - See `bind`'s `timing` parameter. Omitting this will cause binds to be removed regardless of timing.\
-`command` - The command to unbind from the key. Omitting this will cause binds to be removed regardless of command.\
+`command` - The command to unbind from the key. Omitting this will cause binds to be removed regardless of command.
 <br/><br/>
 
 ## `unbind_all`
