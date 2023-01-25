@@ -165,6 +165,11 @@ Destroys all creatures in the currently loaded region. Only available while in-g
 * `no_respawn` - Creatures should not respawn.
 <br/><br/>
 
+## `respawn [player?]`
+Destroys and respawns a player.\
+`player` - The player index to respawn, starting at 0.
+<br/><br/>
+
 ## `show_debug [pause_on_error: false]`
 Toggles the display of Unity debug logs and errors to the Dev Console. Errors are dark red, assertions are orange, warnings are yellow, logs are white, and exceptions are red.\
 `pause_on_error` - If set to true, then the console will be opened and the game paused when an error occurs. Log messages of [`LogType`](https://docs.unity3d.com/460/Documentation/ScriptReference/LogType.html) Error, Assert, or Exception are classified as errors.
