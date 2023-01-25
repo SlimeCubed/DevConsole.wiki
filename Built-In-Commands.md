@@ -194,6 +194,11 @@ Spawns a creature or object by abstract class. This is more versatile than `spaw
 `arg*` - An argument passed to the constructor. These will be in the same order as the constructor's parameters, but some arguments (e.g. those with types `World`, `PhysicalObject`, or `EntityID`) will be automatically filled.
 <br/><br/>
 
+## `stun [duration] [selector?]`
+Stuns all selected creatures.\
+`duration` - The length of the stun in ticks, or 1/40th of a second.\
+`selector` - Selects which objects to stun. See [[Using Selectors|Using Selectors]] for more information.
+
 ## `the_glow`
 Toggles the neuron glow for all players in a story game session. Only available while in-game.
 <br/><br/>
