@@ -40,12 +40,6 @@ Triggers one or more commands when a key event occurs.\
 Clears the console.
 <br/><br/>
 
-## `creature [type] [ID?]`
-Spawns a creature at the targeted position. Some creatures may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
-`type` - The name of the creature template to instantiate or the entry for that creature in the `CreatureTemplate.Type` enum.\
-`ID` - The ID of the creature to spawn. This may be an integer (e.g. `4645850`) or a full EntityID (e.g. `ID.-1.1827`).
-<br/><br/>
-
 ## `default_pos [pos]`
 Changes where in-game commands such as `object` and `creature` carry out their effects by default.\
 `pos` - The position to target. See [[Command Positions|Command Positions]] for more information.
@@ -107,7 +101,7 @@ Execute a static method from any loaded assembly.\
 `arg*` - An argument to pass to the method. This will be converted from a string to the corresponding parameter type to the best of the mod's ability. If all overloads fail to convert the arguments then nothing will be executed.
 <br/><br/>
 
-## `invuln [to]`
+## `invuln [to?]`
 Prevents all slugcats from death or harm. This can lead to softlocks if the player is destroyed, such as by falling into a pit.\
 `to` - The type of harm players should be immune to.
 * `death` - Death is prevented.
@@ -139,19 +133,6 @@ Adds a velocity to the selected objects. Only available while in-game.\
 
 ## `noclip`
 Toggles the player's ability to swim through air and phase through terrain.
-<br/><br/>
-
-## `object [type] [tag1?] [tag2?] ...`
-Creates a new object at the targeted position. Some objects may fail to spawn or cause a freeze due to special spawning conditions, especially those added by other mods. Only available while in-game.\
-`type` - The name of the object type to create from the `AbstractPhysicalObject.AbstractObjectType` enum.\
-`tag*` - An option for the spawned item.
-* `explosive` - The spawned spear will be explosive.
-* `swollen` - The spawned water nut will be swollen.
-<br/><br/>
-
-## `pearl [pearl_type?]`
-Creates the specified pearl at the targeted position or lists all available pearls. Only available while in-game.\
-`pearl_type` - The name of the pearl to spawn in the `DataPearl.AbstractDataPearl.DataPearlType` enum or nothing to list the available pearl types.
 <br/><br/>
 
 ## `pull [strength] [selector?]`
@@ -192,6 +173,20 @@ Toggles the display of Unity debug logs and errors to the Dev Console. Errors ar
 ## `silence [command]+`
 Executes one or more commands and suppresses Dev Console output for their duration. This is particularly useful for binds or aliases that would otherwise produce too much clutter in the console.\
 `command` - A command to execute silently. The `group` command may be used to execute multiple at once.
+<br/><br/>
+
+## `spawn [type] [ID?] [arg1?] [arg2?] ...`
+Spawns a creature or object by type.\
+`type` - The type of vanilla or MSC object to spawn. For modded objects, see `spawn_raw`\
+`ID` - The entity ID of the new object, formatted like `ID.spawner.number` or `ID.spawner.number.seed`. In most cases `spawner` will be -1 and `seed` will be omitted, like `ID.-1.1234`.\
+`arg*` - An argument that describes the spawned object. Many objects have different arguments, so check autocomplete for usage.
+<br/><br/>
+
+## `spawn_raw [class] [ID?] [arg1?] [arg2?] ...`
+Spawns a creature or object by abstract class. This is more versatile than `spawn`, but is more complex and more likely to cause errors.\
+`class` - The subclass of `AbstractPhysicalObject` to instantiate, or "scan" to search loaded assemblies for these classes.\
+`ID` - The entity ID of the new object, formatted like `ID.spawner.number` or `ID.spawner.number.seed`. In most cases `spawner` will be -1 and `seed` will be omitted, like `ID.-1.1234`.\
+`arg*` - An argument passed to the constructor. These will be in the same order as the constructor's parameters, but some arguments (e.g. those with types `World`, `PhysicalObject`, or `EntityID`) will be automatically filled.
 <br/><br/>
 
 ## `the_glow`
