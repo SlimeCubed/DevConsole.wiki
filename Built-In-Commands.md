@@ -198,6 +198,7 @@ Spawns a creature or object by abstract class. This is more versatile than `spaw
 Stuns all selected creatures.\
 `duration` - The length of the stun in ticks, or 1/40th of a second.\
 `selector` - Selects which objects to stun. See [[Using Selectors|Using Selectors]] for more information.
+<br/><br/>
 
 ## `the_glow`
 Toggles the neuron glow for all players in a story game session. Only available while in-game.
