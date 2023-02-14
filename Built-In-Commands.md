@@ -111,7 +111,7 @@ Prevents all slugcats from death or harm. This can lead to softlocks if the play
 
 ## `karma [value?]`
 Gets or sets the player's current karma level. This starts at 0 and ends at the karma cap. Other values are allowed but will likely cause errors. Only available while in-game.\
-`value` - The value to set the karma to or nothing to print the current karma.
+`value` - The value to set the karma to, "reinforce" to toggle karma reinforcement, or nothing to print the current karma.
 <br/><br/>
 
 ## `karma_cap [value?]`
