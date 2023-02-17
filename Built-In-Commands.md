@@ -185,6 +185,18 @@ Spawns a creature or object by type.\
 `type` - The type of vanilla or MSC object to spawn. For modded objects, see `spawn_raw`\
 `ID` - The entity ID of the new object, formatted like `ID.spawner.number` or `ID.spawner.number.seed`. In most cases `spawner` will be -1 and `seed` will be omitted, like `ID.-1.1234`.\
 `arg*` - An argument that describes the spawned object. Many objects have different arguments, so check autocomplete for usage.
+
+Some objects have IDs that do not match their common names, or are sub-categories of an object:\
+`LTTM Neuron` - `SLOracleSwarmer`\
+`5P Neuron` - `SSOracleSwarmer`\
+`Explosive Spear` - `Spear explosive`\
+`Electric Spear` - `Spear electric`\
+`Grenade` - `ScavengerBomb`\
+`Batnip` - `FlyLure`\
+`Cherrybomb` - `FirecrackerPlant`\
+`Blue Fruit` - `DangleFruit`
+
+In-game IDs for objects can be found on the [Rain World Wiki](https://rainworld.miraheze.org/wiki/Objects) under "Code name" on each object page.
 <br/><br/>
 
 ## `spawn_raw [class] [ID?] [arg1?] [arg2?] ...`
