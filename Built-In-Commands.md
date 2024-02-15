@@ -165,6 +165,12 @@ Destroys all creatures in the currently loaded region. Only available while in-g
 * `no_respawn` - Creatures should not respawn.
 <br/><br/>
 
+## `repeat [count] [command]+`
+Runs a command the given number of times.\
+`count` - The number of times to run the command.\
+`command` - A command to execute repeatedly. The `group` command may be used to execute multiple at once.
+<br/><br/>
+
 ## `respawn [player?]`
 Destroys and respawns a player.\
 `player` - The player index to respawn, starting at 0.
