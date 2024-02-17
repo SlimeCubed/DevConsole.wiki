@@ -90,6 +90,12 @@ Executes multiple commands at once.\
 `command*` - A command to execute.
 <br/><br/>
 
+## `health [selector] [value?]`
+Outputs or changes the current health of selected creatures.\
+`selector` - Selects which creatures to inspect or modify. See [[Using Selectors|Using Selectors]] for more information.\
+`value` - The new health value, typically between 0 and 1. Omitting this displays current health instead.
+<br/><br/>
+
 ## `help [page: 1]`
 Outputs a short summary of each registered command to the console. This is split into pages so that no commands are hidden.\
 `page` - The page number to seek to.
