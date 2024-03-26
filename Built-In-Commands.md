@@ -87,6 +87,7 @@ Sets the game to run at the specified speed or outputs the current speed to cons
 
 ## `group [command1] [command2?] ...`
 Executes multiple commands at once.\
+Surround commands in parenthesis to include arguments, like `group "game_speed 0.5" "echo Slow enabled"`.\
 `command*` - A command to execute.
 <br/><br/>
 
