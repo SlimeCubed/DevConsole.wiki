@@ -53,6 +53,11 @@ Destroys all selected objects. Only available while in-game.\
 * `no_respawn` - Creatures should not respawn.
 <br/><br/>
 
+## `dream [ID]`
+Plays the specified dream for the current save file. Only available while in a story game.\
+`ID` - The ID of the dream to play.
+<br/><br/>
+
 ## `echo [line1?] [line2?] ...`
 Writes the given lines to the Dev Console with the default text color.\
 `line*` - A line of text to be written to the console.
@@ -193,9 +198,9 @@ Sets Watcher's ripple level.\
 `level` - Set the ripple level to the given value. Omitting this prints the ripple level instead.
 <br/><br/>
 
-## `show_debug [pause_on_error: false]`
+## `show_debug [pause_on_error?]`
 Toggles the display of Unity debug logs and errors to the Dev Console. Errors are dark red, assertions are orange, warnings are yellow, logs are white, and exceptions are red.\
-`pause_on_error` - If set to true, then the console will be opened and the game paused when an error occurs. Log messages of [`LogType`](https://docs.unity3d.com/460/Documentation/ScriptReference/LogType.html) Error, Assert, or Exception are classified as errors.
+`pause_on_error` - If included, then the console will be opened and the game paused when an error occurs. Log messages of [`LogType`](https://docs.unity3d.com/460/Documentation/ScriptReference/LogType.html) Error, Assert, or Exception are classified as errors.
 <br/><br/>
 
 ## `silence [command]+`
